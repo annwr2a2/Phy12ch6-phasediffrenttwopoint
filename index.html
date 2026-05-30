@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرق الطور بين نقطتين على موجة والحسابات المرتبطة بها - الأستاذ أنور البلوشي</title>
+    <style>
+        :root {
+            --primary: #0b7285;
+            --primary-light: #e3fafc;
+            --secondary: #2b8a3e;
+            --secondary-light: #ebfbee;
+            --accent: #c92a2a;
+            --accent-light: #fff5f5;
+            --dark-blue: #1a252f;
+            --bg-body: #f1f3f5;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --pdf-color: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: #212529;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* خط عريض جداً وثقيل لضمان وضوح الرؤية التامة من المقاعد الخلفية */
+        body *, body *::before, body *::after {
+            box-sizing: border-box;
+            font-weight: 900 !important;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark-blue));
+            color: #ffffff;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        header h1 { margin: 0; font-size: 2.3rem; color: #ffffff !important; }
+        header p { margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 1.2rem; color: #ffffff !important; }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            padding: 2rem;
+            border-top: 6px solid var(--primary);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: var(--dark-blue);
+            font-size: 1.6rem;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .lab-grid { grid-template-columns: 1fr; }
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-label-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-value-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .custom-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            border-radius: 5px;
+            background: #e9ecef;
+            outline: none;
+            margin: 0.5rem 0;
+        }
+
+        .custom-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .display-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .chart-container {
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            height: 320px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .dashboard-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: #f1f3f5;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .result-card.accent-type { border-bottom-color: var(--accent); }
+        .result-card.success-type { border-bottom-color: var(--secondary); }
+        .result-card .lbl { font-size: 0.95rem; color: #495057; margin-bottom: 0.4rem; }
+
+        /* --- طراز معادلات الوورد الاحترافي الموحد (Word Equation Style) --- */
+        .word-equation {
+            direction: ltr !important;
+            text-align: left !important;
+            font-size: 1.25rem;
+            color: #1a252f;
+        }
+
+        .word-equation i {
+            font-family: "Cambria Math", "Georgia", "Times New Roman", serif;
+            font-style: italic !important;
+            padding: 0 1px;
+        }
+
+        .word-equation .unit {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-style: normal !important;
+            color: #495057;
+            margin-left: 5px;
+        }
+
+        #quiz-card { border-top-color: var(--secondary); }
+
+        .question-strip {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            border-right: 6px solid var(--primary);
+        }
+
+        /* شبكة الخيارات التوأم: خيارين متناسقين في كل سطر */
+        .options-twin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 550px) {
+            .options-twin-grid { grid-template-columns: 1fr; }
+        }
+
+        .quiz-option-btn {
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            padding: 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .quiz-option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f8f9fa;
+        }
+
+        .quiz-option-btn.correct-choice {
+            background-color: var(--secondary) !important;
+            border-color: var(--secondary) !important;
+        }
+        .quiz-option-btn.correct-choice * { color: #ffffff !important; }
+
+        .quiz-option-btn.wrong-choice {
+            background-color: var(--accent) !important;
+            border-color: var(--accent) !important;
+        }
+        .quiz-option-btn.wrong-choice * { color: #ffffff !important; }
+
+        .feedback-panel {
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: none;
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .feedback-panel.success { background: var(--secondary-light); color: var(--secondary); border: 2px solid var(--secondary); }
+        .feedback-panel.danger { background: var(--accent-light); color: var(--accent); border: 2px solid var(--accent); }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-refresh {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-pdf {
+            background: var(--pdf-color);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .math-solution-box {
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 6px solid var(--dark-blue);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .math-solution-box .step-line {
+            margin-bottom: 0.6rem;
+        }
+
+        footer {
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            font-size: 1.1rem;
+        }
+        footer div { color: #ffffff !important; }
+
+        .btn-audio {
+            background: #fd7e14;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>فرق الطور بين نقطتين على موجة والحسابات المرتبطة بها</h1>
+        <p>تحت إشراف وتطوير: الأستاذ أنور البلوشي</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>📊 بيئة محاكاة حركة جزيئات الوسط ورصد فرق الطور</h2>
+            <div class="lab-grid">
+                
+                <div class="control-panel">
+                    <button class="btn-audio" onclick="speakGuide()">🔊 تشغيل الشرح الصوتي</button>
+
+                    <div class="input-wrapper">
+                        <div class="input-label-container">
+                            <label for="slideX1">موقع النقطة الأولى (x<sub>1</sub>):</label>
+                            <span class="input-value-badge" id="valX1">5.0 سم</span>
+                        </div>
+                        <input type="range" id="slideX1" class="custom-slider" min="0" max="20" step="0.5" value="5" oninput="syncSimulation()">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <div class="input-label-container">
+                            <label for="slideX2">موقع النقطة الثانية (x<sub>2</sub>):</label>
+                            <span class="input-value-badge" id="valX2">15.0 سم</span>
+                        </div>
+                        <input type="range" id="slideX2" class="custom-slider" min="0" max="40" step="0.5" value="15" oninput="syncSimulation()">
+                    </div>
+
+                    <div class="input-wrapper">
+                        <div class="input-label-container">
+                            <label for="slideLambda">الطول الموجي للموجة (λ):</label>
+                            <span class="input-value-badge" id="valLambda">20.0 سم</span>
+                        </div>
+                        <input type="range" id="slideLambda" class="custom-slider" min="5" max="40" step="0.5" value="20" oninput="syncSimulation()">
+                    </div>
+                </div>
+
+                <div class="display-panel">
+                    <div class="chart-container">
+                        <canvas id="mainWaveCanvas"></canvas>
+                    </div>
+                    
+                    <div class="dashboard-results">
+                        <div class="result-card accent-type">
+                            <div class="lbl">فرق المسار (Δx)</div>
+                            <div class="val word-equation" id="resDeltaX" style="text-align:center !important;">10.00 <span class="unit">cm</span></div>
+                        </div>
+                        <div class="result-card">
+                            <div class="lbl">بالراديان (Δϕ)</div>
+                            <div class="val word-equation" id="resRad" style="text-align:center !important;">1.00 <i>π</i> <span class="unit">rad</span></div>
+                        </div>
+                        <div class="result-card success-type">
+                            <div class="lbl">بالدرجات (Δϕ)</div>
+                            <div class="val word-equation" id="resDeg" style="text-align:center !important;">180.0°</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card" id="quiz-card">
+            <h2>🎯 بنك الأسئلة الشامل (مراعاة صفين متساويين للخيارات وطراز الـ Word)</h2>
+            <div class="question-strip" id="targetQuestionText">
+                جاري هندسة وتوليد المسألة الامتحانية...
+            </div>
+            
+            <div class="options-twin-grid" id="quizOptionsContainer"></div>
+            
+            <div class="feedback-panel" id="quizFeedback"></div>
+            
+            <div class="math-solution-box" id="quizSolutionBox"></div>
+            
+            <div class="button-group">
+                <button class="btn-refresh" onclick="generateNewQuiz()">توليد فكرة سؤال جديدة</button>
+                <button class="btn-pdf" onclick="generatePDFExam()">🖨️ إصدار ورقة امتحان كاملة + مفتاح الإجابة (PDF)</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div>النظام الموحد لأسئلة التداخل الطوري المصمم بطراز معادلات مايكروسوفت وورد</div>
+        <div>الأستاذ أنور البلوشي - سلطنة عمان - هاتف وواتساب: 92818606</div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('mainWaveCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let state = { x1: 5, x2: 15, lambda: 20 };
+        let quizState = { correctAnswer: "", steps: [] };
+
+        function initCanvasSize() {
+            canvas.width = canvas.parentElement.offsetWidth;
+            canvas.height = canvas.parentElement.offsetHeight || 320;
+            renderVisuals();
+        }
+        window.addEventListener('resize', initCanvasSize);
+
+        function syncSimulation() {
+            state.x1 = parseFloat(document.getElementById('slideX1').value);
+            state.x2 = parseFloat(document.getElementById('slideX2').value);
+            state.lambda = parseFloat(document.getElementById('slideLambda').value);
+
+            document.getElementById('valX1').textContent = state.x1.toFixed(1) + " سم";
+            document.getElementById('valX2').textContent = state.x2.toFixed(1) + " سم";
+            document.getElementById('valLambda').textContent = state.lambda.toFixed(1) + " سم";
+
+            const deltaX = Math.abs(state.x2 - state.x1);
+            const deltaPhiRad = (2 * Math.PI * deltaX) / state.lambda;
+            const deltaPhiDeg = (deltaPhiRad * 180) / Math.PI;
+
+            document.getElementById('resDeltaX').innerHTML = `${deltaX.toFixed(2)} <span class="unit">cm</span>`;
+            document.getElementById('resRad').innerHTML = `${(deltaX / state.lambda * 2).toFixed(2)} <i>π</i> <span class="unit">rad</span>`;
+            document.getElementById('resDeg').innerHTML = `${deltaPhiDeg.toFixed(1)}°`;
+
+            renderVisuals();
+        }
+
+        function renderVisuals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width, h = canvas.height, cy = h / 2, amp = h * 0.28;
+            const maxVal = Math.max(state.x1, state.x2, state.lambda * 2.2, 25);
+            const scale = w / (maxVal * 1.08);
+
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+            ctx.strokeStyle = '#ced4da'; ctx.lineWidth = 2; ctx.stroke();
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#0b7285'; ctx.lineWidth = 3.5;
+            for (let i = 0; i <= w; i++) {
+                const xCm = i / scale;
+                const y = cy - amp * Math.sin((2 * Math.PI * xCm) / state.lambda);
+                if (i === 0) ctx.moveTo(i, y); else ctx.lineTo(i, y);
+            }
+            ctx.stroke();
+
+            const startX = Math.min(state.x1, state.x2) * scale;
+            const endX = Math.max(state.x1, state.x2) * scale;
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(201, 42, 42, 0.15)';
+            ctx.moveTo(startX, cy);
+            for (let i = startX; i <= endX; i++) {
+                const xCm = i / scale;
+                const y = cy - amp * Math.sin((2 * Math.PI * xCm) / state.lambda);
+                ctx.lineTo(i, y);
+            }
+            ctx.lineTo(endX, cy); ctx.closePath(); ctx.fill();
+
+            const drawMarker = (xVal, color, label) => {
+                const px = xVal * scale;
+                const py = cy - amp * Math.sin((2 * Math.PI * xVal) / state.lambda);
+                ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py);
+                ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+                ctx.beginPath(); ctx.arc(px, py, 7, 0, 2 * Math.PI); ctx.fillStyle = color; ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+                ctx.fillStyle = '#1a252f'; ctx.font = '900 14px sans-serif';
+                ctx.fillText(`${label} (${xVal.toFixed(1)} سم)`, px - 25, cy + 22);
+            };
+            drawMarker(state.x1, '#c92a2a', 'x₁');
+            drawMarker(state.x2, '#2b8a3e', 'x₂');
+        }
+
+        // دالة موحدة لإنتاج بيانات الأسئلة بشكل عشوائي للـ Quiz أو الـ PDF
+        function buildSingleQuestionData(forcedType = null) {
+            const frequencies = [10, 20, 25, 50]; 
+            const lambdas = [10, 20, 30, 40];     
+            const qFreq = frequencies[Math.floor(Math.random() * frequencies.length)];
+            const qLambda = lambdas[Math.floor(Math.random() * lambdas.length)];
+            const qSpeed = qLambda * qFreq;       
+            
+            const qX1 = Math.floor(Math.random() * 5) + 2;
+            const fractions = [0.25, 0.5, 0.75, 1.0];
+            const qFraction = fractions[Math.floor(Math.random() * fractions.length)];
+            const deltaX = qLambda * qFraction;
+            const qX2 = qX1 + deltaX;
+
+            const phiDeg = Math.round(qFraction * 360);
+            const phiRadValue = (qFraction * 2).toFixed(2);
+
+            const questionTypes = ['FIND_DEG', 'FIND_RAD', 'FIND_LAMBDA', 'FIND_DIST', 'FIND_FREQ', 'FIND_SPEED'];
+            const chosenType = forcedType || questionTypes[Math.floor(Math.random() * questionTypes.length)];
+
+            let qText = "";
+            let finalAnsHTML = "";
+            let rawOptions = [];
+            let steps = [];
+
+            switch(chosenType) {
+                case 'FIND_DEG':
+                    qText = `تنتشر موجة جيبية في وسط مرن بسرعة موجية مقدارها (<i>v</i> = ${qSpeed} <span class="unit">cm/s</span>) وتردد قدره (<i>f</i> = ${qFreq} <span class="unit">Hz</span>). إذا رُصدت حركة جزيئين المسافة الفاصلة بينهما هي (Δ<i>x</i> = ${deltaX.toFixed(1)} <span class="unit">cm</span>)، فما قيمة زاوية <b>فرق الطور بالدرجات</b> بينهما؟`;
+                    finalAnsHTML = `${phiDeg}°`;
+                    rawOptions = [phiDeg, (phiDeg + 90) % 360 || 45, Math.round(phiDeg * 0.5), (phiDeg + 180) % 360 || 135];
+                    steps = [
+                        `<i>λ</i> = <i>v</i> ÷ <i>f</i> = ${qSpeed} ÷ ${qFreq} = ${qLambda} <span class="unit">cm</span>`,
+                        `Δ<i>ϕ</i> = (Δ<i>x</i> ÷ <i>λ</i>) × 360°`,
+                        `Δ<i>ϕ</i> = (${deltaX.toFixed(1)} ÷ ${qLambda}) × 360° = ${phiDeg}°`
+                    ];
+                    break;
+                case 'FIND_RAD':
+                    qText = `موجة ميكانيكية طولها الموجي يساوي (<i>λ</i> = ${qLambda} <span class="unit">cm</span>). إذا علمت أن البعد بين نقطتين مهتزتين في مسار الموجة هو (Δ<i>x</i> = ${deltaX.toFixed(1)} <span class="unit">cm</span>)، فاحسب قيمة زاوية <b>فرق الطور بالراديان</b> بدلالة باْي (<i>π</i>):`;
+                    finalAnsHTML = `${phiRadValue} <i>π</i> <span class="unit">rad</span>`;
+                    rawOptions = [phiRadValue, (qFraction * 1).toFixed(2), (qFraction * 4).toFixed(2), "0.50"];
+                    steps = [
+                        `Δ<i>ϕ</i> = (Δ<i>x</i> ÷ <i>λ</i>) × 2<i>π</i> <span class="unit">rad</span>`,
+                        `Δ<i>ϕ</i> = (${deltaX.toFixed(1)} ÷ ${qLambda}) × 2<i>π</i> = ${phiRadValue} <i>π</i> <span class="unit">rad</span>`
+                    ];
+                    break;
+                case 'FIND_LAMBDA':
+                    qText = `عند رصد موجة جيبية مستقرة، تبيّن أن زاوية فرق الطور بين جزيئين يقعان على بعد مسافة قدرها (Δ<i>x</i> = ${deltaX.toFixed(1)} <span class="unit">cm</span>) تساوي تماماً (${phiDeg}°). احسب مقدار <b>الطول الموجي (<i>λ</i>)</b> لهذه الموجة:`;
+                    finalAnsHTML = `${qLambda} <span class="unit">cm</span>`;
+                    rawOptions = [qLambda, qLambda + 10, qLambda / 2, qLambda * 1.5];
+                    steps = [
+                        `<i>λ</i> = (Δ<i>x</i> ÷ Δ<i>ϕ</i>) × 360°`,
+                        `<i>λ</i> = (${deltaX.toFixed(1)} ÷ ${phiDeg}°) × 360° = ${qLambda} <span class="unit">cm</span>`
+                    ];
+                    break;
+                case 'FIND_DIST':
+                    qText = `موجة ميكانيكية متناغمة طولها الموجي يساوي (<i>λ</i> = ${qLambda} <span class="unit">cm</span>). إذا كان فرق الطور بين جزيء أول وجزيء ثانٍ هو (${phiDeg}°)، فما مقدار <b>المسافة الفاصلة (Δ<i>x</i>)</b> بين النقطتين؟`;
+                    finalAnsHTML = `${deltaX.toFixed(1)} <span class="unit">cm</span>`;
+                    rawOptions = [deltaX, deltaX * 2, deltaX * 0.5, deltaX + 5];
+                    steps = [
+                        `Δ<i>x</i> = (Δ<i>ϕ</i> ÷ 360°) × <i>λ</i>`,
+                        `Δ<i>x</i> = (${phiDeg}° ÷ 360°) × ${qLambda} = ${deltaX.toFixed(1)} <span class="unit">cm</span>`
+                    ];
+                    break;
+                case 'FIND_FREQ':
+                    qText = `موجة جيبية تنتشر بسرعة انتشار صريحة تبلغ (<i>v</i> = ${qSpeed} <span class="unit">cm/s</span>). إذا تبين أن زاوية فرق الطور بين نقطتين تفصل بينهما مسافة قدرها (Δ<i>x</i> = ${deltaX.toFixed(1)} <span class="unit">cm</span>) تساوي (${phiDeg}°)، فما هو <b>تردد الموجة (<i>f</i>)</b>؟`;
+                    finalAnsHTML = `${qFreq} <span class="unit">Hz</span>`;
+                    rawOptions = [qFreq, qFreq * 2, qFreq / 2, qFreq + 5];
+                    steps = [
+                        `<i>λ</i> = (Δ<i>x</i> ÷ Δ<i>ϕ</i>) × 360° = (${deltaX.toFixed(1)} ÷ ${phiDeg}°) × 360° = ${qLambda} <span class="unit">cm</span>`,
+                        `<i>f</i> = <i>v</i> ÷ <i>λ</i> = ${qSpeed} ÷ ${qLambda} = ${qFreq} <span class="unit">Hz</span>`
+                    ];
+                    break;
+                case 'FIND_SPEED':
+                    qText = `موجة اهتزازية مرنة يصدرها مصدر بتردد ثابت مقداره (<i>f</i> = ${qFreq} <span class="unit">Hz</span>). إذا علمت أن زاوية فرق الطور المحصورة بين جزيئين البعد بينهما (Δ<i>x</i> = ${deltaX.toFixed(1)} <span class="unit">cm</span>) تساوي (${phiDeg}°)، فاحسب مقدار <b>سرعة انتشار الموجة (<i>v</i>)</b>:`;
+                    finalAnsHTML = `${qSpeed} <span class="unit">cm/s</span>`;
+                    rawOptions = [qSpeed, qSpeed * 2, qSpeed / 2, qSpeed + 100];
+                    steps = [
+                        `<i>λ</i> = (Δ<i>x</i> ÷ Δ<i>ϕ</i>) × 360° = (${deltaX.toFixed(1)} ÷ ${phiDeg}°) × 360° = ${qLambda} <span class="unit">cm</span>`,
+                        `<i>v</i> = <i>λ</i> × <i>f</i> = ${qLambda} × ${qFreq} = ${qSpeed} <span class="unit">cm/s</span>`
+                    ];
+                    break;
+            }
+
+            let optionsHTMLArray = rawOptions.map(val => {
+                if (chosenType === 'FIND_DEG') return `${Math.round(val)}°`;
+                if (chosenType === 'FIND_RAD') return `${parseFloat(val).toFixed(2)} <i>π</i> <span class="unit">rad</span>`;
+                if (chosenType === 'FIND_LAMBDA' || chosenType === 'FIND_DIST') return `${parseFloat(val).toFixed(1)} <span class="unit">cm</span>`;
+                if (chosenType === 'FIND_FREQ') return `${Math.round(val)} <span class="unit">Hz</span>`;
+                if (chosenType === 'FIND_SPEED') return `${Math.round(val)} <span class="unit">cm/s</span>`;
+            });
+
+            if(!optionsHTMLArray.includes(finalAnsHTML)) {
+                optionsHTMLArray[0] = finalAnsHTML;
+            }
+            while(optionsHTMLArray.length < 4) {
+                optionsHTMLArray.push(`0.00 <span class="unit">Error</span>`);
+            }
+            optionsHTMLArray.sort((a, b) => parseFloat(a.replace(/[^0-9.]/g, '')) - parseFloat(b.replace(/[^0-9.]/g, '')));
+
+            return { qText, finalAnsHTML, optionsHTMLArray, steps };
+        }
+
+        function generateNewQuiz() {
+            document.getElementById('quizFeedback').style.display = 'none';
+            document.getElementById('quizSolutionBox').style.display = 'none';
+
+            const qData = buildSingleQuestionData();
+            document.getElementById('targetQuestionText').innerHTML = qData.qText;
+            quizState.correctAnswer = qData.finalAnsHTML;
+            quizState.steps = qData.steps;
+
+            const container = document.getElementById('quizOptionsContainer');
+            container.innerHTML = '';
+
+            qData.optionsHTMLArray.forEach((optionText) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option-btn word-equation';
+                btn.innerHTML = optionText;
+                btn.onclick = function() { evaluateUserSelection(optionText, this); };
+                container.appendChild(btn);
+            });
+        }
+
+        function evaluateUserSelection(selectedHTML, element) {
+            const buttons = document.querySelectorAll('.quiz-option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const fb = document.getElementById('quizFeedback');
+            const solBox = document.getElementById('quizSolutionBox');
+            fb.style.display = 'block';
+            solBox.style.display = 'block';
+
+            solBox.innerHTML = `<h4 style="margin-top:0; color:var(--dark-blue); font-weight:900;">خطوات الاشتقاق والتعويض النموذجي المعادل للوورد (Word Style LTR):</h4>`;
+            quizState.steps.forEach(step => {
+                solBox.innerHTML += `<div class="step-line word-equation">${step}</div>`;
+            });
+
+            const cleanString = (str) => str.replace(/\s+/g, '').trim();
+
+            if (cleanString(selectedHTML) === cleanString(quizState.correctAnswer)) {
+                element.classList.add('correct-choice');
+                fb.className = 'feedback-panel success';
+                fb.innerHTML = `<b>🎉 برافو، إجابة علمية صحيحة متميزة!</b> تم الربط بين المتغيرات الطورية والخطية بنجاح ومهارة.`;
+                speakAudio("برافو إجابة صحيحة");
+            } else {
+                element.classList.add('wrong-choice');
+                buttons.forEach(b => {
+                    if (cleanString(b.innerHTML) === cleanString(quizState.correctAnswer)) {
+                        b.classList.add('correct-choice');
+                    }
+                });
+                fb.className = 'feedback-panel danger';
+                fb.innerHTML = `<b>⚠️ الإجابة غير دقيقة يا بني.</b> تأمل جيداً خطة التعويض الحسابي المشروحة بالأسفل لتفادي هذا الخطأ في الاختبار النهائي.`;
+                speakAudio("حاول من جديد يا بني");
+            }
+        }
+
+        // دالة إنتاج وهندسة ورقة اختبار PDF كاملة ومستقلة دون اتصال بالإنترنت
+        function generatePDFExam() {
+            const types = ['FIND_DEG', 'FIND_RAD', 'FIND_LAMBDA', 'FIND_DIST', 'FIND_FREQ', 'FIND_SPEED'];
+            let examQuestionsHTML = "";
+            let answerKeyRows = "";
+
+            // توليد 10 أسئلة شاملة ومختلفة الأفكار
+            for (let i = 1; i <= 10; i++) {
+                // تدوير أنواع الأسئلة لضمان التنوع الكامل
+                let currentType = types[(i - 1) % types.length];
+                let qData = buildSingleQuestionData(currentType);
+
+                // إيجاد ترميز الإجابة الصحيحة (A, B, C, D) لجدول مفتاح الإجابات
+                let correctLetter = "A";
+                qData.optionsHTMLArray.forEach((opt, idx) => {
+                    if (opt.replace(/\s+/g, '') === qData.finalAnsHTML.replace(/\s+/g, '')) {
+                        correctLetter = ['A', 'B', 'C', 'D'][idx];
+                    }
+                });
+
+                answerKeyRows += `<tr><td>${i}</td><td><b>${correctLetter}</b></td><td><div class="word-equation" style="font-size:11px;">${qData.finalAnsHTML}</div></td></tr>`;
+
+                // بناء هيكل السؤال للطباعة
+                examQuestionsHTML += `
+                    <div class="pdf-q-block">
+                        <div class="pdf-q-text"><b>السؤال (${i}):</b> ${qData.qText}</div>
+                        <div class="pdf-options-grid">
+                            <div><b>A)</b> <span class="word-equation">${qData.optionsHTMLArray[0]}</span></div>
+                            <div><b>B)</b> <span class="word-equation">${qData.optionsHTMLArray[1]}</span></div>
+                            <div><b>C)</b> <span class="word-equation">${qData.optionsHTMLArray[2]}</span></div>
+                            <div><b>D)</b> <span class="word-equation">${qData.optionsHTMLArray[3]}</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // فتح نافذة طباعة نظيفة وبيضاء بالكامل مخصصة لإصدار الـ PDF
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="ar" dir="rtl">
+                <head>
+                    <title>ورقة امتحان: فرق الطور والحسابات المرتبطة بها</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #fff; color: #000; padding: 20px; margin: 0; }
+                        body * { font-weight: 900 !important; }
+                        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; border-bottom: 3px double #000; padding-bottom: 10px; }
+                        .header-table td { vertical-align: top; font-size: 14px; }
+                        .exam-title { text-align: center; font-size: 20px; margin: 15px 0; border: 2px solid #000; padding: 8px; background: #f9f9f9; }
+                        .student-data { width: 100%; margin-bottom: 30px; font-size: 14px; }
+                        .pdf-q-block { margin-bottom: 25px; background: #fff; page-break-inside: avoid; }
+                        .pdf-q-text { font-size: 15px; margin-bottom: 10px; line-height: 1.6; }
+                        .pdf-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 20px; font-size: 14px; }
+                        .word-equation { direction: ltr !important; text-align: left !important; display: inline-block; }
+                        .word-equation i { font-family: "Cambria Math", serif; font-style: italic !important; }
+                        .word-equation .unit { font-family: sans-serif; font-style: normal !important; margin-left: 3px; }
+                        .page-break { page-break-before: always; }
+                        .key-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: center; font-size: 14px; }
+                        .key-table th, .key-table td { border: 1px solid #000; padding: 8px; }
+                        .key-table th { background: #f2f2f2; }
+                    </style>
+                </head>
+                <body>
+                    <table class="header-table">
+                        <tr>
+                            <td style="text-align: right;">
+                                سلطنة عمان<br>
+                                وزارة التربية والتعليم<br>
+                                المديرية العامة للتربية والتعليم
+                            </td>
+                            <td style="text-align: center; vertical-align: middle;">
+                                <b>المادة: فيزياء موجية<br>زمن الاختبار: 45 دقيقة</b>
+                            </td>
+                            <td style="text-align: left;">
+                                المدرس: الأستاذ أنور البلوشي<br>
+                                العام الدراسي: 2026م<br>
+                                نظام الاختبار العمودي الموحد
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div class="exam-title">الاختبار القصير: فرق الطور بين نقطتين على موجة والحسابات المرتبطة بها</div>
+
+                    <table class="student-data">
+                        <tr>
+                            <td style="width: 60%;"><b>اسم الطالب ثلاثياً:</b> ........................................................................</td>
+                            <td><b>الصف/المجموعة:</b> ...................</td>
+                        </tr>
+                    </table>
+
+                    ${examQuestionsHTML}
+
+                    <div class="page-break"></div>
+                    <div class="exam-title" style="background:#f2f2f2;">مفتاح الإجابة الرسمي والنموذجي (سرّي للغاية للمعلم)</div>
+                    <p style="font-size:14px; text-align:right;">يُستخدم هذا الجدول للمطابقة والتصحيح السريع لورقة الأسئلة العشرة الصادرة أعلاه:</p>
+                    <table class="key-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">رقم السؤال</th>
+                                <th style="width: 30%;">الإجابة الصحيحة الصافية</th>
+                                <th style="width: 50%;">القيمة العلمية الصريحة بطراز الوورد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${answerKeyRows}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            
+            // منح المتصفح مهلة قصيرة لإتمام معالجة طراز خطوط معادلات الوورد قبل بدء الطباعة
+            setTimeout(() => {
+                printWindow.print();
+            }, 600);
+        }
+
+        function speakAudio(phrase) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const ut = new SpeechSynthesisUtterance(phrase);
+                ut.lang = 'ar-OM'; ut.rate = 0.85; ut.pitch = 0.9;
+                window.speechSynthesis.speak(ut);
+            }
+        }
+
+        function speakGuide() {
+            speakAudio("مرحباً بكم في بنك أسئلة الموجات المطور. هذا النظام يختبر قدراتكم في الربط بين سرعة الموجة، التردد، الطول الموجي، وفرق الطور بطراز معادلات مايكروسوفت وورد.");
+        }
+
+        initCanvasSize();
+        syncSimulation();
+        generateNewQuiz();
+    </script>
+</body>
+</html>
+Str = " Hz";
+            rawOptions = [correctValue, fApp.toFixed(1), fRec.toFixed(1), (fApp * v / (v-vs)).toFixed(1)];
+        } 
+        else if (qType === "fs_source_rec") {
+            questionText = "سؤال امتحان رسمي: استقبل طبيب واقف في مكانه تردداً مقداره <span dir='ltr'>" + fRec.toFixed(1) + " Hz</span> من سيارة إسعاف تبتعد بسرعة <span dir='ltr'>" + vs + " m/s</span>. إذا كانت سرعة الصوت <span dir='ltr'>" + v + " m/s</span>، احسب <b>التردد الأصلي لصافرة الإسعاف (fs)</b>؟";
+            correctValue = fs.toFixed(1);
+            unitStr = " Hz";
+            rawOptions = [correctValue, fRec.toFixed(1), fApp.toFixed(1), (fRec * v / (v+vs)).toFixed(1)];
+        } 
+        else if (qType === "vs_source_app") {
+            questionText = "سؤال امتحان رسمي: سيارة إسعاف تردد صافرتها الحقيقي <span dir='ltr'>" + fs + " Hz</span> تتحرك مقتربة من شخص ثابت، فسمعها الشخص بتردد ظاهري قدره <span dir='ltr'>" + fApp.toFixed(1) + " Hz</span>. إذا كانت سرعة الصوت <span dir='ltr'>" + v + " m/s</span>، احسب <b>سرعة حركة سيارة الإسعاف (vs)</b>؟";
+            correctValue = vs.toFixed(1);
+            unitStr = " m/s";
+            rawOptions = [correctValue, "0.0", (v - (fs*v/fApp)).toFixed(1), (v*0.5).toFixed(1)];
+        } 
+        else if (qType === "vs_source_rec") {
+            questionText = "سؤال امتحان رسمي: سيارة إسعاف تطلق صافرة ترددها <span dir='ltr'>" + fs + " Hz</span> تبتعد عن رجل ثابت فسمعها بتردد منخفض مقداره <span dir='ltr'>" + fRec.toFixed(1) + " Hz</span>. إذا كانت سرعة الصوت <span dir='ltr'>" + v + " m/s</span>، احسب مقدار <b>سرعة ابتعاد سيارة الإسعاف</b>؟";
+            correctValue = vs.toFixed(1);
+            unitStr = " m/s";
+            rawOptions = [correctValue, "0.0", ((fs*v/fRec) - v).toFixed(1), (v*0.2).toFixed(1)];
+        }
+        else if (qType === "diff_app_rec") {
+            questionText = "<b>سؤال قدرات عليا مركّب:</b> سيارة إسعاف تطلق صافرة ترددها <span dir='ltr'>" + fs + " Hz</span> وتتحرك بسرعة منتظمة <span dir='ltr'>" + vs + " m/s</span> نحو شخص يقف على الطريق، حيث مرت بجانبه مباشرة ثم استمرت في الابتعاد عنه بنفس السرعة. إذا علمت أن سرعة الصوت <span dir='ltr'>" + v + " m/s</span>، احسب مقدار <b>الفرق بين التردد المسموع للشخص أثناء اقتراب الإسعاف والتردد المسموع له أثناء الابتعاد</b>؟";
+            let diffVal = fApp - fRec;
+            correctValue = diffVal.toFixed(1);
+            unitStr = " Hz";
+            rawOptions = [correctValue, fApp.toFixed(1), fRec.toFixed(1), fs.toFixed(1)];
+        }
+        else if (qType === "ratio_app_rec") {
+            questionText = "<b>سؤال قدرات عليا مركّب:</b> سيارة إسعاف مجهزة بصافرة طوارئ تتحرك بسرعة <span dir='ltr'>" + vs + " m/s</span> على خط مستقيم يقع بين طبيبين ثابتين (أحدهما تقترب منه والآخر تبتعد عنه). إذا كانت سرعة الصوت <span dir='ltr'>" + v + " m/s</span>، akسب <b>النسبة الرياضية بين التردد الظاهري لطبيب الاقتراب إلى التردد الظاهري لطبيب الابتعاد</b> (fo<sub>app</sub> / fo<sub>rec</sub>)？";
+            let ratioVal = fApp / fRec;
+            correctValue = ratioVal.toFixed(2);
+            unitStr = ""; 
+            rawOptions = [correctValue, (fRec/fApp).toFixed(2), "1.00", (v/vs).toFixed(2)];
+        }
+
+        return {
+            text: questionText,
+            correct: correctValue,
+            unit: unitStr,
+            options: rawOptions,
+            meta: { v: v, fs: fs, vs: vs, fApp: fApp, lApp: lApp, fRec: fRec, lRec: lRec, type: qType }
+        };
+    }
+
+    function generateNewQuestion() {
+        document.getElementById('solutionBox').style.display = "none";
+        let q = generateSingleDopplerQuestion();
+        currentQuizData = q;
+        currentCorrectAnswer = q.correct;
+
+        document.getElementById('questionContainer').innerHTML = q.text + "<br><small style='color:#555;'>[علماً بأن ثوابت الامتحان: سرعة الصوت وحركة سيارة الإسعاف والترددات تؤخذ بدقة من سياق المسألة المعطاة أعلاه]</small>";
+
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = "";
+        
+        let uniqueOpts = [...new Set(q.options)];
+        while (uniqueOpts.length < 4) {
+            uniqueOpts.push((parseFloat(currentCorrectAnswer) + (uniqueOpts.length * 3.2)).toFixed(1));
+        }
+        uniqueOpts.sort(() => Math.random() - 0.5);
+
+        uniqueOpts.forEach(opt => {
+            let btn = document.createElement('button');
+            btn.className = "option-btn";
+            btn.innerHTML = opt + q.unit;
+            btn.onclick = function() { checkStudentAnswer(opt, btn); };
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function checkStudentAnswer(selectedOpt, selectedButton) {
+        const allButtons = document.getElementsByClassName('option-btn');
+        for (let i = 0; i < allButtons.length; i++) {
+            allButtons[i].disabled = true;
+            if (allButtons[i].innerText.includes(currentCorrectAnswer.toString())) {
+                allButtons[i].classList.add('correct-choice');
+            }
+        }
+
+        if (selectedOpt == currentCorrectAnswer) {
+            selectedButton.classList.add('correct-choice');
+            speakFeedback("برافو إجابة صحيحة");
+        } else {
+            selectedButton.classList.add('wrong-choice');
+            speakFeedback("حاول من جديد يا بني");
+            showStepByStepSolution(); 
+        }
+    }
+
+    function speakFeedback(phrase) {
+        window.speechSynthesis.cancel();
+        let feedbackUtterance = new SpeechSynthesisUtterance(phrase);
+        feedbackUtterance.lang = 'ar-SA';
+        feedbackUtterance.rate = 0.95;
+        window.speechSynthesis.speak(feedbackUtterance);
+    }
+
+    function showStepByStepSolution() {
+        const solBox = document.getElementById('solutionBox');
+        const solContent = document.getElementById('solutionContent');
+        solBox.style.display = "block";
+
+        let textHTML = "";
+        let d = currentQuizData.meta;
+        let t = currentQuizData.meta.type;
+
+        textHTML += "<b>الخطوة 1:</b> استخراج المعطيات الفيزيائية لسيارة الإسعاف من نص المسألة:<br>";
+        textHTML += "<div class='math-step-block'>";
+        textHTML += "v = " + d.v + " m/s (سرعة الصوت) | fs = " + d.fs + " Hz (تردد الصافرة الأصلي) | vs = " + d.vs + " m/s (سرعة سيارة الإسعاف)<br>";
+        textHTML += "fo (Approach) = " + d.fApp.toFixed(1) + " Hz | fo (Recede) = " + d.fRec.toFixed(1) + " Hz";
+        textHTML += "</div>";
+
+        textHTML += "<b>الخطوة 2:</b> التعويض المباشر والاشتقاق الرياضي التتابعي بطراز محرر معادلات الوورد:<br>";
+        textHTML += "<div class='math-step-block'>";
+        
+        if (t === "fo_approach") {
+            textHTML += "fo = fs × [v / (v - vs)]<br>";
+            textHTML += "fo = " + d.fs + " × [" + d.v + " / (" + d.v + " - " + d.vs + ")] = <b>" + d.fApp.toFixed(1) + " Hz</b>";
+        } 
+        else if (t === "fo_recede") {
+            textHTML += "fo = fs × [v / (v + vs)]<br>";
+            textHTML += "fo = " + d.fs + " × [" + d.v + " / (" + d.v + " + " + d.vs + ")] = <b>" + d.fRec.toFixed(1) + " Hz</b>";
+        } 
+        else if (t === "lambda_front") {
+            textHTML += "λ<sub>front</sub> = (v - vs) / fs = (" + d.v + " - " + d.vs + ") / " + d.fs + " = <b>" + d.lApp.toFixed(2) + " m</b>";
+        } 
+        else if (t === "lambda_behind") {
+            textHTML += "λ<sub>behind</sub> = (v + vs) / fs = (" + d.v + " + " + d.vs + ") / " + d.fs + " = <b>" + d.lRec.toFixed(2) + " m</b>";
+        } 
+        else if (t === "fs_source_app") {
+            textHTML += "fs = fo × [(v - vs) / v] = " + d.fApp.toFixed(1) + " × [(" + d.v + " - " + d.vs + ") / " + d.v + "] = <b>" + d.fs.toFixed(1) + " Hz</b>";
+        }
+        else if (t === "fs_source_rec") {
+            textHTML += "fs = fo × [(v + vs) / v] = " + d.fRec.toFixed(1) + " × [(" + d.v + " + " + d.vs + ") / " + d.v + "] = <b>" + d.fs.toFixed(1) + " Hz</b>";
+        }
+        else if (t === "vs_source_app") {
+            textHTML += "vs = v × [1 - (fs / fo)] = " + d.v + " × [1 - (" + d.fs + " / " + d.fApp.toFixed(1) + ")] = <b>" + d.vs.toFixed(1) + " m/s</b>";
+        }
+        else if (t === "vs_source_rec") {
+            textHTML += "vs = v × [(fs / fo) - 1] = " + d.v + " × [(" + d.fs + " / " + d.fRec.toFixed(1) + ") - 1] = <b>" + d.vs.toFixed(1) + " m/s</b>";
+        }
+        else if (t === "diff_app_rec") {
+            textHTML += "1) تردد الاقتراب الأمامي: fo<sub>app</sub> = fs × [v / (v - vs)] = " + d.fApp.toFixed(1) + " Hz<br>";
+            textHTML += "2) تردد الابتعاد الخلفي: fo<sub>rec</sub> = fs × [v / (v + vs)] = " + d.fRec.toFixed(1) + " Hz<br>";
+            textHTML += "3) الطرح لإيجاد الفرق: الفرق = fo<sub>app</sub> - fo<sub>rec</sub><br>";
+            textHTML += "الفرق = " + d.fApp.toFixed(1) + " - " + d.fRec.toFixed(1) + " = <b>" + (d.fApp - d.fRec).toFixed(1) + " Hz</b>";
+        }
+        else if (t === "ratio_app_rec") {
+            textHTML += "1) تردد الاقتراب: fo<sub>app</sub> = fs × [v / (v - vs)] = " + d.fApp.toFixed(1) + " Hz<br>";
+            textHTML += "2) تردد الابتعاد: fo<sub>rec</sub> = fs × [v / (v + vs)] = " + d.fRec.toFixed(1) + " Hz<br>";
+            textHTML += "3) القسمة لإيجاد النسبة الكسرية: النسبة = fo<sub>app</sub> / fo<sub>rec</sub><br>";
+            textHTML += "النسبة = " + d.fApp.toFixed(1) + " / " + d.fRec.toFixed(1) + " = <b>" + (d.fApp / d.fRec).toFixed(2) + "</b>";
+        }
+        
+        textHTML += "</div>";
+        solContent.innerHTML = textHTML;
+    }
+
+    function printDopplerExamPaperPDF() {
+        let examQuestions = [];
+        for (let i = 0; i < 10; i++) {
+            examQuestions.push(generateSingleDopplerQuestion());
+        }
+
+        let pWin = window.open('', '_blank');
+        let htmlStr = `
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>ورقة عمل امتحانية - تأثير دوبلر لسيارة الإسعاف</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; padding: 30px; background: #fff; color: #000; }
+                .header { text-align: center; border: 3px solid #000; padding: 15px; margin-bottom: 30px; }
+                .header h2 { margin: 0 0 10px 0; font-size: 20px; font-weight: 900; }
+                .q-block { margin-bottom: 25px; page-break-inside: avoid; line-height: 1.6; font-size: 14px; font-weight: 900; }
+                .q-title { margin-bottom: 10px; }
+                .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-right: 20px; margin-top: 5px; }
+                .opt-item { direction: ltr; text-align: right; }
+                .answer-key-box { margin-top: 50px; border: 3px solid #000; padding: 15px; page-break-inside: avoid; }
+                .answer-key-box h3 { margin: 0 0 15px 0; text-align: center; font-size: 16px; border-bottom: 2px solid #000; padding-bottom: 5px; }
+                .key-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; font-size: 14px; }
+                .key-item { border: 1px solid #000; padding: 8px; background: #f9f9f9; direction: ltr; font-weight: 900; }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h2>وزارة التربية والتعليم - سلطنة عمان</h2>
+                <h2>ورقة عمل امتحانية رسمية: ظاهرة تأثير دوبلر (صافرة سيارة الإسعاف)</h2>
+                <h3 style="margin:5px 0 0 0;">إعداد الأستاذ: أنور البلوشي (92818606)</h3>
+            </div>
+        `;
+
+        examQuestions.forEach((q, idx) => {
+            let labels = ["A", "B", "C", "D"];
+            let uniqueOpts = [...new Set(q.options)];
+            while (uniqueOpts.length < 4) {
+                uniqueOpts.push((parseFloat(q.correct) + (uniqueOpts.length * 3.2)).toFixed(1));
+            }
+            uniqueOpts.sort(() => Math.random() - 0.5);
+
+            htmlStr += `
+            <div class="q-block">
+                <div class="q-title">السؤال (${idx + 1}): ${q.text}</div>
+                <div class="opt-grid">
+            `;
+            uniqueOpts.forEach((opt, oIdx) => {
+                htmlStr += `<div class="opt-item"><b>${labels[oIdx]})</b> ${opt} ${q.unit}</div>`;
+            });
+            htmlStr += `
+                </div>
+            </div>
+            `;
+        });
+
+        htmlStr += `
+            <div class="answer-key-box">
+                <h3>📝 مفتاح الإجابة الرقمي القصير والمختصر للمصحح المعلم</h3>
+                <div class="key-grid">
+        `;
+        examQuestions.forEach((q, idx) => {
+            htmlStr += `<div class="key-item">Q(${idx + 1}): <b>${q.correct} ${q.unit}</b></div>`;
+        });
+        htmlStr += `
+                </div>
+            </div>
+        </body>
+        </html>
+        `;
+
+        pWin.document.write(htmlStr);
+        pWin.document.close();
+        
+        setTimeout(() => {
+            pWin.print();
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
